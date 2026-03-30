@@ -1,0 +1,558 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html><head>
+    <meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMB QuickStart | Manufacturing Sales Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #05264d;
+            --orange: #ff8c00;
+            --orange-light: #fff4e0;
+            --accent: #0a84ff;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--navy); background: #fff; line-height: 1.6; }
+        a { color: inherit; text-decoration: none; }
+        p { color: var(--muted); }
+        h1, h2, h3, h4 { line-height: 1.2; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* ── Nav ── */
+        .nav {
+            position: sticky; top: 0; z-index: 50;
+            background: #fff; border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 60px; padding: 0 24px; gap: 24px;
+        }
+        .nav-logo { color: var(--navy); font-weight: 800; font-size: 17px; }
+        .nav-logo span { color: var(--orange); }
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .15s; }
+        .nav-links a:hover { color: var(--navy); }
+        .btn-nav {
+            background: var(--navy); color: #fff; border: none;
+            padding: 9px 20px; font-size: 13px; font-weight: 700;
+            border-radius: 6px; cursor: pointer; white-space: nowrap;
+        }
+        .btn-nav:hover { background: #0b3870; }
+
+        /* ── Buttons ── */
+        .btn-primary {
+            background: var(--orange); color: #fff; border: none;
+            padding: 14px 28px; font-size: 15px; font-weight: 700;
+            border-radius: 8px; cursor: pointer; display: inline-block;
+            text-decoration: none; transition: opacity .15s;
+        }
+        .btn-primary:hover { opacity: .88; }
+
+        /* ── Hero ── */
+        .hero { background: var(--orange-light); border-bottom: 1px solid #fde4b0; padding: 64px 0 72px; }
+        .hero-inner { display: grid; grid-template-columns: 1fr 440px; gap: 56px; align-items: start; }
+        .hero-label {
+            display: inline-block;
+            background: rgba(255,140,0,.12); border: 1px solid rgba(255,140,0,.3);
+            color: #b85e00; font-size: 12px; font-weight: 700;
+            padding: 5px 12px; border-radius: 4px;
+            text-transform: uppercase; letter-spacing: .06em; margin-bottom: 18px;
+        }
+        .hero h1 { font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+        .hero-copy > p { font-size: 17px; color: var(--muted); margin-bottom: 28px; max-width: 540px; }
+        .hero-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 28px; }
+        .chip { background: #fff; border: 1px solid #fde4b0; border-radius: 8px; padding: 12px 14px; }
+        .chip strong { display: block; font-size: 17px; color: var(--navy); margin-bottom: 2px; }
+        .chip span { font-size: 12px; color: var(--muted); }
+        .trust-row { display: flex; gap: 20px; flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--navy); }
+        .trust-item svg { width: 15px; height: 15px; stroke: var(--orange); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+        /* ── Form card ── */
+        .form-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(5,38,77,.08); }
+        .form-card-head { background: var(--navy); padding: 22px 28px; }
+        .form-card-head h3 { font-size: 18px; color: #fff; margin-bottom: 4px; }
+        .form-card-head p { font-size: 13px; color: rgba(255,255,255,.65); }
+        .form-card-body { padding: 24px 28px; }
+        .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .f-group { margin-bottom: 14px; }
+        .f-group label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .04em; }
+        .f-group input, .f-group textarea {
+            width: 100%; padding: 10px 13px; border: 1px solid var(--border);
+            border-radius: 7px; font-size: 14px; font-family: inherit; color: var(--navy); background: #fff;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .f-group input:focus, .f-group textarea:focus { border-color: var(--orange); outline: none; box-shadow: 0 0 0 3px rgba(255,140,0,.12); }
+        .consent { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+        .consent input { margin-top: 3px; accent-color: var(--orange); flex-shrink: 0; }
+        .consent label { font-size: 12px; color: var(--muted); }
+        .consent label a { color: var(--accent); }
+        .btn-submit { width: 100%; }
+
+        /* ── D365 Marketing-compatible form field styles ── */
+        .textFormFieldBlock,
+        .phoneFormFieldBlock { display: flex; flex-direction: column; margin-bottom: 14px; }
+        .textFormFieldBlock label,
+        .phoneFormFieldBlock label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .04em; padding: 0; flex: none; width: 100%; text-align-last: left; padding-left: 5px; }
+        .textFormFieldBlock label::after,
+        .phoneFormFieldBlock label::after { display: none !important; }
+        .textFormFieldBlock input,
+        .textFormFieldBlock textarea { width: 100%; padding: 10px 13px; border: 1px solid var(--border); border-radius: 7px; font-size: 14px; font-family: inherit; color: var(--navy); background: #fff; transition: border-color .15s, box-shadow .15s; flex: none; }
+        .textFormFieldBlock input:focus,
+        .textFormFieldBlock textarea:focus { border-color: var(--orange); outline: none; box-shadow: 0 0 0 3px rgba(255,140,0,.12); }
+        .phoneCountryCode { display: flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; flex: none; }
+        .phoneCountryCode input { border: none; flex: 1; padding: 10px 13px; font-size: 14px; font-family: inherit; color: var(--navy); background: #fff; outline: none; }
+        .phoneCountryCode:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,140,0,.12); }
+        .consentBlock { margin-bottom: 16px; }
+        .consentBlock > div { display: flex; gap: 10px; align-items: flex-start; }
+        .consentBlock > div input[type="checkbox"] { margin-top: 3px; accent-color: var(--orange); flex-shrink: 0; width: 16px; height: 16px; }
+        .consentBlock label { font-size: 12px !important; font-weight: 400 !important; color: var(--muted) !important; text-transform: none !important; letter-spacing: 0 !important; width: auto !important; flex: 1; }
+        .consentBlock label p { color: var(--muted); font-size: 12px; text-align: left; margin: 0; }
+        .consentBlock label a { color: var(--accent); }
+        .submitButtonWrapper { margin: 0; padding: 0; }
+        .submitButtonWrapper .submitButton { width: 100%; background: var(--orange); color: #fff; border: none; padding: 14px 28px; font-size: 15px; font-weight: 700; border-radius: 8px; cursor: pointer; font-family: inherit; transition: opacity .15s; }
+        .submitButtonWrapper .submitButton:hover { opacity: .88; }
+        .form-row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .form-row-2col .textFormFieldBlock { margin-bottom: 0; }
+
+        /* ── Lookup & OptionSet D365-compatible styles ── */
+        .lookupFormFieldBlock,
+        .optionSetFormFieldBlock { display: flex; flex-direction: column; margin-bottom: 14px; padding: 0; gap: 0; }
+        .lookupFormFieldBlock label,
+        .optionSetFormFieldBlock label.block-label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; margin-top: 0; text-transform: uppercase; letter-spacing: .04em; padding: 0; flex: none; width: 100%; }
+        .lookupFormFieldBlock label::after,
+        .optionSetFormFieldBlock label.block-label::after { display: none !important; }
+        .lookupFormFieldBlock input { width: 100%; padding: 10px 13px; border: 1px solid var(--border); border-radius: 7px; font-size: 14px; font-family: inherit; color: var(--navy); background: #fff !important; transition: border-color .15s, box-shadow .15s; flex: none; background-image: none !important; }
+        .lookupFormFieldBlock input:focus { border-color: var(--orange); outline: none; box-shadow: 0 0 0 3px rgba(255,140,0,.12); }
+        .optionSetFormFieldBlock select { width: 100%; padding: 10px 13px; border: 1px solid var(--border); border-radius: 7px; font-size: 14px; font-family: inherit; color: var(--navy); background: #fff; transition: border-color .15s, box-shadow .15s; flex: none; appearance: none; background-image: none; cursor: pointer; }
+        .optionSetFormFieldBlock select:focus { border-color: var(--orange); outline: none; box-shadow: 0 0 0 3px rgba(255,140,0,.12); }
+
+        /* ── D365 form table layout reset inside form-card ── */
+        .form-card-body [data-layout="true"] { max-width: 100% !important; margin: 0 !important; background: none !important; padding: 0 !important; }
+        .form-card-body [data-section="true"]:first-of-type,
+        .form-card-body [data-section="true"]:last-of-type { display: none !important; }
+        .form-card-body .outer,
+        .form-card-body .outer > tbody,
+        .form-card-body .outer > tbody > tr,
+        .form-card-body .outer > tbody > tr > th { display: block !important; width: 100% !important; border: none !important; }
+        .form-card-body .outer > tbody > tr > th { padding: 0 !important; }
+        .form-card-body .containerWrapper,
+        .form-card-body .tbContainer,
+        .form-card-body .tbContainer > tbody,
+        .form-card-body .tbContainer > tbody > tr,
+        .form-card-body .tbContainer > tbody > tr > th { display: block !important; width: 100% !important; }
+        .form-card-body .columnContainer { display: block !important; width: 100% !important; height: auto !important; min-width: 0 !important; }
+        .form-card-body th.inner { display: block !important; width: 100% !important; height: auto !important; padding: 0 !important; min-width: 0 !important; font-weight: normal !important; }
+        .form-card-body .submitButtonWrapper .submitButton { width: 100% !important; margin: 0 !important; display: block !important; }
+
+        /* ── Section common ── */
+        section { padding: 72px 0; }
+        .section-label {
+            display: inline-block;
+            background: var(--orange-light); border: 1px solid #fde4b0; color: #b85e00;
+            font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 4px;
+            text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px;
+        }
+        .section-title { font-size: clamp(24px, 3vw, 38px); font-weight: 800; margin-bottom: 12px; color: var(--navy); }
+        .section-sub { font-size: 16px; max-width: 620px; }
+        .section-head { margin-bottom: 44px; }
+        .section-head.center { text-align: center; }
+        .section-head.center .section-sub { margin: 0 auto; }
+        .on-dark .section-label { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.8); }
+        .on-dark .section-title { color: #fff; }
+        .on-dark .section-sub { color: rgba(255,255,255,.65); }
+
+        /* ── Pain ── */
+        .pains { background: #fff; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .pain-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+        .pain-tag { display: inline-block; background: #fff0f1; color: #8f1722; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+        .pain-card h3 { font-size: 17px; color: #8f1722; margin-bottom: 7px; }
+
+        /* ── Who it's for ── */
+        .for-who { background: var(--navy); }
+        .for-who-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .for-who-copy h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 800; color: #fff; margin-bottom: 14px; }
+        .for-who-copy p { color: rgba(255,255,255,.65); font-size: 16px; margin-bottom: 28px; }
+        .for-list { list-style: none; display: grid; gap: 12px; }
+        .for-list li { display: flex; align-items: flex-start; gap: 12px; }
+        .for-list li svg { width: 18px; height: 18px; stroke: var(--orange); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 3px; }
+        .for-list li span { font-size: 15px; color: rgba(255,255,255,.8); }
+        .not-for-box { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 24px; }
+        .not-for-box h4 { font-size: 14px; font-weight: 700; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
+        .not-for-list { list-style: none; display: grid; gap: 10px; }
+        .not-for-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: rgba(255,255,255,.55); }
+        .not-for-list li::before { content: "×"; font-weight: 800; color: rgba(255,255,255,.3); flex-shrink: 0; }
+
+        /* ── What you get ── */
+        .what-you-get { background: var(--bg); }
+        .get-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .get-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+        .get-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--navy); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+        .get-icon svg { width: 20px; height: 20px; stroke: #fff; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .get-card h4 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+        .get-card p { font-size: 14px; }
+        .get-card .tag { display: inline-block; background: var(--orange-light); color: #b85e00; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; margin-bottom: 10px; }
+
+        /* ── Process ── */
+        .process { background: var(--orange-light); border-top: 1px solid #fde4b0; border-bottom: 1px solid #fde4b0; }
+        .process .section-label { background: rgba(255,140,0,.12); border-color: rgba(255,140,0,.3); color: #b85e00; }
+        .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .step { background: #fff; border: 1px solid #fde4b0; border-radius: 10px; padding: 24px; }
+        .step-num { width: 34px; height: 34px; border-radius: 8px; background: var(--orange); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+        .step-phase { font-size: 11px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px; }
+        .step h4 { font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+        .step p { font-size: 14px; }
+        .step-video-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--orange); border: 1.5px solid var(--orange); border-radius: 6px; padding: 7px 13px; transition: background .15s, color .15s; }
+        .step-video-link:hover { background: var(--orange); color: #fff; }
+        .step-video-icon { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: var(--orange); color: #fff; border-radius: 50%; font-size: 8px; flex-shrink: 0; transition: background .15s; }
+        .step-video-link:hover .step-video-icon { background: #fff; color: var(--orange); }
+        .timeline-note { text-align: center; margin-top: 28px; font-size: 14px; font-weight: 600; color: #b85e00; }
+
+        /* ── Outcomes ── */
+        .outcomes { background: #fff; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .out-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+        .out-before { font-size: 12px; color: #8f1722; font-weight: 600; margin-bottom: 4px; }
+        .out-arrow { font-size: 18px; color: var(--orange); margin-bottom: 4px; }
+        .out-after { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+        .out-card p { font-size: 13px; }
+
+        /* ── FAQ ── */
+        .faq { background: var(--bg); }
+        .faq-list { max-width: 720px; margin: 0 auto; }
+        details.faq-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+        details.faq-item summary { font-size: 15px; font-weight: 600; color: var(--navy); padding: 18px 46px 18px 20px; list-style: none; cursor: pointer; position: relative; }
+        details.faq-item summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--orange-light); color: var(--orange); font-size: 17px; text-align: center; line-height: 26px; }
+        details.faq-item[open] summary::after { content: "−"; }
+        details.faq-item p { padding: 0 20px 18px; font-size: 14px; }
+
+        /* ── CTA ── */
+        .cta { background: var(--navy); padding: 72px 0; }
+        .cta-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .cta h2 { font-size: clamp(22px, 3vw, 34px); color: #fff; margin-bottom: 8px; }
+        .cta p { color: rgba(255,255,255,.65); max-width: 520px; }
+
+        /* ── Footer ── */
+        footer { background: #02111f; color: #758ea5; text-align: center; padding: 28px 24px; font-size: 13px; }
+        footer a { color: #fff; }
+        footer p + p { margin-top: 6px; }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .hero-inner,
+            .for-who-inner { grid-template-columns: 1fr; }
+            .form-card { max-width: 520px; }
+            .process-steps, .grid-4, .get-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding: 52px 0; }
+            .hero { padding: 48px 0 52px; }
+            .grid-3, .grid-4, .get-grid, .process-steps, .hero-chips, .f-row, .form-row-2col { grid-template-columns: 1fr; }
+            .trust-row { flex-direction: column; gap: 10px; }
+            .cta-card { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">SMB <span>QuickStart</span></a>
+            <ul class="nav-links">
+                <li><a href="#for-who">Is this for me?</a></li>
+                <li><a href="#what-you-get">What you get</a></li>
+                <li><a href="#process">How it works</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="#hero-form"><button class="btn-nav">Book a consultation</button></a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero + Form -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <div class="hero-label">Dynamics 365 · Manufacturing Sales Hub</div>
+                    <h1>Your sales team deserves a pipeline they can actually trust.</h1>
+                    <p>The <strong>SMB QuickStart</strong> replaces spreadsheets, scattered inboxes, and gut-feel forecasting with one structured CRM — built specifically for how manufacturers sell. Up and running in four weeks.</p>
+                    <div class="hero-chips">
+                        <div class="chip"><strong>4 weeks</strong><span>from kickoff to go-live</span></div>
+                        <div class="chip"><strong>Fixed price</strong><span>no scope creep surprises</span></div>
+                        <div class="chip"><strong>365 native</strong><span>Outlook, Teams &amp; ERP ready</span></div>
+                    </div>
+                    <div class="trust-row">
+                        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg> Built for manufacturing SMBs</div>
+                        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg> Response within 24 hours</div>
+                        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg> No long pre-project phase</div>
+                    </div>
+                </div>
+                <div class="form-card" id="hero-form">
+                    <div class="form-card-head">
+                        <h3>Book your free consultation</h3>
+                        <p>We respond within 24 hours — no long qualification call.</p>
+                    </div>
+                    <div class="form-card-body">
+                        <form aria-label="Untitled Form" class="marketingForm"><div data-layout="true" data-layout-version="v2" style="margin: auto; max-width: 600px;" data-layout-width="600px" class=""><div data-section="true" class="emptyContainer columns-equal-class wrap-section"><table class="outer" align="center" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 600px; display: block;"><tbody><tr><th style="padding: 88px 10px 0px"><table style="width: 100%; border-collapse: collapse" class="containerWrapper tbContainer" cellpadding="0" cellspacing="0"><tbody><tr><th data-container="true" class="columnContainer" data-container-width="100" style="vertical-align: top; min-width: 5px; width: 580px; height: 0px;" id="container13f3de4ff4f581669975165123"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; height: 100%;"><tbody><tr><th class="inner" style="min-width: 5px; padding: 0px; vertical-align: top; word-wrap: break-word; word-break: break-word; margin-bottom: 32px; font-weight: normal;"><div style="text-align: center"><div data-editorblocktype="Text" style="margin: 10px"><h1>Test Form</h1></div></div></th></tr></tbody></table></th></tr></tbody></table></th></tr></tbody></table></div><div data-section="true" class="emptyContainer columns-equal-class wrap-section"><table class="outer" align="center" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 600px; display: block;"><tbody><tr><th style="padding: 0px"><table style="width: 100%; border-collapse: collapse" class="containerWrapper tbContainer" cellpadding="0" cellspacing="0"><tbody><tr><th data-container="true" class="columnContainer" data-container-width="100" style="vertical-align: top; min-width: 5px; width: 600px; height: 0px;" id="container2dc6e4991011c1669975289427"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; height: 100%;"><tbody><tr><th class="inner" style="min-width: 5px; padding: 0px; vertical-align: top; word-wrap: break-word; word-break: break-word; font-weight: normal;"><div class="form-row-2col"><div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetproperty="firstname" data-required="required" data-prefill="false"><label title="First Name" for="firstname-1669975306869">Full Name</label><input id="firstname-1669975306869" type="text" name="firstname" placeholder="Full Name" title="First Name" maxlength="50" value="" required="required"></div><div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetaudience="lead" data-targetproperty="lastname" data-required="required" data-prefill="false"><label title="Last Name" for="lastname-1774508495713">Last Name</label><input id="lastname-1774508495713" type="text" name="lastname" placeholder="Last Name" title="Last Name" maxlength="50" required=""></div></div><div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetproperty="emailaddress1" data-required="required" data-prefill="false"><label title="Email" for="emailaddress1-1669977007902">Email Address</label><input id="emailaddress1-1669977007902" type="email" name="emailaddress1" placeholder="Enter your email address" title="Email" pattern="[^@\s\\&quot;&lt;&gt;\)\(\[\]:;,.]+(([.]{1}[^@\s\\&quot;&lt;&gt;\)\(\[\]:;,.]+)+?|)@([^@\s\\&quot;&lt;&gt;\)\(\[\]\+:;,\.\-]+(((\.|\+|-|--)[^@\s\\&quot;&lt;&gt;\)\(\[\]+:;,.\-]+)+?|)([.][^0-9@\s\\&quot;&lt;&gt;\)\(\[\]+:;,.\-]+)+?)" value="" required="required"></div><div class="phoneFormFieldBlock" data-editorblocktype="PhoneFormField" data-targetaudience="lead" data-targetproperty="mobilephone" data-countrycode="+" data-prefill="false"><label title="Mobile Phone" for="mobilephone-1774508505870">Mobile Phone</label><div class="phoneCountryCode"><span class="phoneCountryCodeLabel" hidden="">+</span><input id="mobilephone-1774508505870" type="tel" name="mobilephone" placeholder="Mobile Phone" title="Mobile Phone" pattern="(\+[\(]?[0-9]{1,4}|[\(]?00[0-9]{0,2}|[\(]?011[0-9]?|[\(]?010[0-9]?)[\)]?([ \-\(\)]*[0-9][ \-\(\)]*){3,16}"></div></div><div class="lookupFormFieldBlock" data-editorblocktype="LookupFormField" data-targetaudience="lead" data-targetproperty="itvt_countryid" data-lookuptargets="[{&quot;LogicalName&quot;:&quot;itvt_country&quot;,&quot;PrimarySavedQueryId&quot;:&quot;25275730-97a6-4d4f-82f3-5f09339a5d2d&quot;,&quot;PrimaryNameAttribute&quot;:&quot;itvt_name&quot;,&quot;DefaultValue&quot;:{&quot;id&quot;:&quot;283fb802-793c-e611-80ef-5065f38a7a31&quot;,&quot;name&quot;:&quot;Germany&quot;},&quot;PrimaryNameAttributeValue&quot;:&quot;Germany&quot;}]" data-required="required" data-prefill="false" data-publicvisibility="true"><label title="Country" for="b091b9bc-7fdb-4088-a9aa-b05273ca9c15">Country</label><input id="b091b9bc-7fdb-4088-a9aa-b05273ca9c15" type="text" name="itvt_countryid" placeholder="Country" title="Country" required="required" list="list-b091b9bc-7fdb-4088-a9aa-b05273ca9c15"><datalist id="list-b091b9bc-7fdb-4088-a9aa-b05273ca9c15"></datalist></div><div class="form-row-2col"><div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetaudience="lead" data-targetproperty="companyname" data-prefill="false" data-required="required"><label title="Company Name" for="companyname-1774504354086">Company Name</label><input id="companyname-1774504354086" type="text" name="companyname" placeholder="Company Name" title="Company Name" maxlength="129" required="required"></div><div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetaudience="lead" data-targetproperty="jobtitle" data-prefill="false" data-required="required"><label title="Job Title" for="jobtitle-1774504243717">Job Title</label><input id="jobtitle-1774504243717" type="text" name="jobtitle" placeholder="Job Title" title="Job Title" maxlength="124" required="required"></div></div><div class="optionSetFormFieldBlock" data-editorblocktype="OptionSetFormField" data-prefill="false" data-required="required"><label title="Field label" class="block-label" for="optionset2682-1774505359243">Topic of Interest</label><select id="optionset2682-1774505359243" name="topictOfInterest" title="Field label" required=""><option value="" hidden="">Select</option><option id="optionset2682-1774505359243-1" value="1" selected="true">Demo Request</option><option id="optionset2682-1774505359243-2" value="2">Pricing Inquiry</option><option id="optionset2682-1774505359243-3" value="3">Product Specification</option><option id="optionset2682-1774505359243-4" value="4">Support Question</option><option id="optionset2682-1774505359243-5" value="5">Partnership</option><option id="optionset2682-1774505359243-6" value="6">Others / Not listed</option></select></div><div class="textFormFieldBlock" data-editorblocktype="TextAreaFormField" data-prefill="false"><label title="Field label" for="longtext7405-1774505512710">Additional Message</label><textarea id="longtext7405-1774505512710" name="additional-info" placeholder="Your Message" title="Field label" cols="20" rows="5" maxlength="2000"></textarea></div><div data-editorblocktype="SubmitButton" class="submitButtonWrapper" align="center" style="text-align: center;"><button class="submitButton" type="submit" aria-label="Submit" style="margin-left: auto; margin-right: auto; height: auto; width: fit-content; box-sizing: border-box; display: inline-block; line-height: normal;"><span style="">Book Now</span></button></div></th></tr></tbody></table></th></tr></tbody></table></th></tr></tbody></table></div><div data-section="true" class="emptyContainer columns-equal-class wrap-section"><table class="outer" align="center" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 600px; display: block;"><tbody><tr><th style="padding: 0px 0px 24px"><table style="width: 100%; border-collapse: collapse" class="containerWrapper tbContainer" cellpadding="0" cellspacing="0"><tbody><tr><th data-container="true" class="columnContainer" data-container-width="100" style="vertical-align: top; min-width: 5px; width: 600px; height: 0px;" id="container3cd6ad67ebedc1669977093188"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; height: 100%;"><tbody><tr><th class="inner" style="min-width: 5px; padding: 12px 10px; vertical-align: top; word-wrap: break-word; word-break: break-word; font-weight: normal;"><div data-editorblocktype="Text" style="text-align: center"><p> <span style="font-size: 10px; line-height: 14px; color: #605e5c"> © 2023. All rights reserved. </span> </p></div></th></tr></tbody></table></th></tr></tbody></table></th></tr></tbody></table></div></div></form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Pain points -->
+    <section class="pains">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-label">Sound familiar?</div>
+                <h2 class="section-title">The problems we hear from manufacturing sales teams, every week</h2>
+                <p class="section-sub">If any of these feel true, the QuickStart was built to solve exactly this.</p>
+            </div>
+            <div class="grid-3">
+                <div class="pain-card">
+                    <div class="pain-tag">Forecasting</div>
+                    <h3>Revenue surprises at the end of the quarter</h3>
+                    <p>Without a structured pipeline, forecasts are guesswork. Targets are missed and no one saw it coming.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-tag">Follow-up</div>
+                    <h3>Good leads going cold</h3>
+                    <p>No clear process means follow-ups fall through the cracks — and competitors close deals you started.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-tag">Visibility</div>
+                    <h3>Customer data scattered everywhere</h3>
+                    <p>Inboxes, spreadsheets, ERP side notes. Nothing in one place when you actually need it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Who it's for -->
+    <section id="for-who" class="for-who">
+        <div class="container">
+            <div class="for-who-inner">
+                <div class="for-who-copy">
+                    <div class="section-label" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8);">Is this right for you?</div>
+                    <h2>A good fit for mid-sized manufacturers ready to sell with more structure</h2>
+                    <p>The QuickStart is intentionally scoped — it works best when you match this profile.</p>
+                    <ul class="for-list">
+                        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg><span>Manufacturing or industrial B2B company, 10–250 employees</span></li>
+                        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg><span>A sales team that currently manages deals in Outlook or spreadsheets</span></li>
+                        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg><span>Longer sales cycles with technical complexity or multiple stakeholders</span></li>
+                        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg><span>Leadership that wants real pipeline visibility, not just activity reports</span></li>
+                        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg><span>Already using Microsoft 365 — or open to it</span></li>
+                    </ul>
+                </div>
+                <div class="not-for-box">
+                    <h4>Probably not the right fit if…</h4>
+                    <ul class="not-for-list">
+                        <li>You need a fully custom CRM build from scratch</li>
+                        <li>Your sales process changes every few months</li>
+                        <li>You're looking for a simple contact book, not a pipeline tool</li>
+                        <li>You need deep ERP integration on day one</li>
+                    </ul>
+                    <p style="margin-top:18px; font-size:13px; color:rgba(255,255,255,.45);">Not sure? Book a free call and we'll tell you honestly whether it's the right move.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. What you get (merged Solution + Included) -->
+    <section id="what-you-get" class="what-you-get">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-label">What's included</div>
+                <h2 class="section-title">Everything you need to run a structured sales operation from day one</h2>
+                <p class="section-sub">Not a generic CRM install. A pre-configured sales hub built around the way manufacturing teams actually work.</p>
+            </div>
+            <div class="get-grid">
+                <div class="get-card">
+                    <div class="get-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6 4H18V20H6Z"></path><path d="M9 8H15"></path><path d="M9 12H15"></path><path d="M9 16H13"></path></svg>
+                    </div>
+                    <div class="tag">Leads &amp; Opportunities</div>
+                    <h4>A structured journey from first contact to closed deal</h4>
+                    <p>Every lead gets a consistent qualification process. Every opportunity has a clear owner, status, and next step.</p>
+                </div>
+                <div class="get-card">
+                    <div class="get-icon">
+                        <svg viewBox="0 0 24 24"><path d="M4 7H14"></path><path d="M4 12H20"></path><path d="M4 17H11"></path><circle cx="17" cy="7" r="3"></circle><circle cx="14" cy="17" r="3"></circle></svg>
+                    </div>
+                    <div class="tag">Pipeline Stages</div>
+                    <h4>Predefined stages matched to how you sell</h4>
+                    <p>Built for long B2B cycles, multiple decision-makers, and technical complexity — not generic consumer-style flows.</p>
+                </div>
+                <div class="get-card">
+                    <div class="get-icon">
+                        <svg viewBox="0 0 24 24"><path d="M4 13H10V20H4Z"></path><path d="M14 4H20V11H14Z"></path><path d="M14 15H20V20H14Z"></path><path d="M4 4H10V9H4Z"></path></svg>
+                    </div>
+                    <div class="tag">Dashboards &amp; Reporting</div>
+                    <h4>Pipeline health and forecast visible at a glance</h4>
+                    <p>Leadership and sales managers see the same data in real time — no more chasing status updates before meetings.</p>
+                </div>
+                <div class="get-card">
+                    <div class="get-icon">
+                        <svg viewBox="0 0 24 24"><path d="M7 8L12 4L17 8V16L12 20L7 16Z"></path><path d="M12 4V20"></path><path d="M7 8L17 16"></path><path d="M17 8L7 16"></path></svg>
+                    </div>
+                    <div class="tag">Microsoft 365 Integration</div>
+                    <h4>Connected to Outlook and Teams from day one</h4>
+                    <p>Your team works where they already work. No context switching, higher adoption, and a clean base to automate later.</p>
+                </div>
+                <div class="get-card">
+                    <div class="get-icon">
+                        <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M10 6H14"></path><path d="M11 17H13"></path></svg>
+                    </div>
+                    <div class="tag">Mobile Access</div>
+                    <h4>Field sales and inside sales on the same data</h4>
+                    <p>Customer records, deal status, and follow-up tasks in your pocket — not back at the office on a shared drive.</p>
+                </div>
+                <div class="get-card">
+                    <div class="get-icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <div class="tag">Team Enablement</div>
+                    <h4>Training built into real workflows, not slide decks</h4>
+                    <p>We train your team on actual deals and daily tasks so the system gets used — and keeps getting used after we leave.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. How it works -->
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-head center">
+                <div class="section-label">How it works</div>
+                <h2 class="section-title">Four focused steps. Live in four weeks.</h2>
+                <p class="section-sub">The rollout is intentionally tight — so your team gets value fast without a drawn-out project.</p>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-phase">Week 1 · Discovery</div>
+                    <h4>Understand your sales reality</h4>
+                    <p>We review your current process, identify the biggest gaps, and lock in the right scope for your team.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-phase">Week 2 · Setup</div>
+                    <h4>Build and configure the hub</h4>
+                    <p>Pipeline stages, fields, views, and dashboards are set up to match how your sales team actually operates.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-phase">Week 3 · Enablement</div>
+                    <h4>Watch your Dashboard come to life before day one</h4>
+                    <p>We send your team a guided video walkthrough built around <strong>your</strong> data, pipeline, reports, and filters. Everyone can watch at their own pace, rewind any section, and go live already knowing exactly where everything is and how to use it.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-phase">Week 4 · Go-live</div>
+                    <h4>Launch and lock in adoption</h4>
+                    <p>We stay close after go-live to iron out friction and make sure forecasting, follow-up, and reporting actually stick.</p>
+                </div>
+            </div>
+            <p class="timeline-note">Total timeline: 4 weeks from kickoff to a live, productive CRM.</p>
+        </div>
+    </section>
+
+    <!-- 6. What changes after -->
+    <section class="outcomes">
+        <div class="container">
+            <div class="section-head center">
+                <div class="section-label">After go-live</div>
+                <h2 class="section-title">Here's what actually changes for your team</h2>
+                <p class="section-sub">Before and after — the practical difference a structured CRM makes in day-to-day sales work.</p>
+            </div>
+            <div class="grid-4">
+                <div class="out-card">
+                    <div class="out-before">Before: lost in the inbox</div>
+                    <div class="out-arrow">↓</div>
+                    <div class="out-after">New leads enter a structured process immediately</div>
+                    <p>No more manually chasing who owns what. Every inquiry gets a clear next step from day one.</p>
+                </div>
+                <div class="out-card">
+                    <div class="out-before">Before: forecast = guesswork</div>
+                    <div class="out-arrow">↓</div>
+                    <div class="out-after">Pipeline is reviewable in 60 seconds</div>
+                    <p>Stage, probability, and deal maturity visible at a glance — before every sales meeting.</p>
+                </div>
+                <div class="out-card">
+                    <div class="out-before">Before: "I'll follow up later"</div>
+                    <div class="out-arrow">↓</div>
+                    <div class="out-after">Follow-ups are owned, tracked, and visible</div>
+                    <p>Nothing falls through the cracks. Ownership is clear, and overdue tasks surface automatically.</p>
+                </div>
+                <div class="out-card">
+                    <div class="out-before">Before: decisions on instinct</div>
+                    <div class="out-arrow">↓</div>
+                    <div class="out-after">Leadership acts on real sales data</div>
+                    <p>Coaches with actual deal data, not just activity counts or verbal updates in a standup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-head center">
+                <div class="section-label">FAQ</div>
+                <h2 class="section-title">Questions before you reach out</h2>
+                <p class="section-sub">The most common things people want to know before booking a call.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Do we need to already use Microsoft 365?</summary>
+                    <p>It helps, but it's not a hard requirement. Dynamics 365 runs independently in the cloud. If your team uses Outlook and Teams, the integration makes adoption significantly easier — but we can work with you regardless of where you are today.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What does it cost?</summary>
+                    <p>We use a fixed-price model so you know the investment upfront. The exact amount depends on team size and scope, which is why we start with a free consultation — so we can give you a real number, not a range.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is four weeks realistic for our team?</summary>
+                    <p>Yes — it's the whole point of the QuickStart. The scope is deliberately set so four weeks is achievable. We won't try to do everything in one go. The goal is a clean, working foundation your team adopts quickly.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>We've tried CRM before and the team didn't use it. Why would this be different?</summary>
+                    <p>Usually it's not the software — it's the rollout. Training happens in generic demos, not real deals. We build the system around your actual workflows and train on live situations. That's what makes adoption stick.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can we expand it later?</summary>
+                    <p>Yes. The QuickStart is a clean starting point, not a ceiling. Once your team is running on a structured foundation, adding automation, marketing integration, or service modules is straightforward.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Final CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-card">
+                <div>
+                    <h2>Start with one honest conversation.</h2>
+                    <p>Tell us about your situation. We'll tell you clearly whether the QuickStart is the right move — and what it would look like for your team. No pressure, no sales deck.</p>
+                </div>
+                <a href="#hero-form"><button class="btn-primary">Book your free consultation</button></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SMB GmbH | Built for Manufacturing SMBs</p>
+        <p><a href="#">Legal notice</a> &nbsp;|&nbsp; <a href="#">Privacy policy</a></p>
+    </footer>
+
+    
+
+</body></html>
